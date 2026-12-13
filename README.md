@@ -22,7 +22,6 @@ vendor/bin/wp-lemon-rector --dry-run
 vendor/bin/wp-lemon-rector
 ```
 
-````bash
 ### Custom Configuration (Optional)
 
 If you need to customize paths, add additional rules, or change settings, create a `rector.php` file in your project root:
@@ -43,7 +42,7 @@ return RectorConfig::configure()
     ->withSets([
         __DIR__ . '/vendor/studiolemon/wp-lemon-rector/rector.php',
     ]);
-````
+```
 
 ## Custom Rules
 
@@ -74,8 +73,6 @@ $this->add_class(['section', 'has-background']);
 $this->add_class(['bg-pill', 'section', 'has-background']);
 ```
 
-### 3. AttributesAlignToSetAlignmentRector
-
 ### 3. SiteIconsAttributesToConstructorRector
 
 Transforms property assignments on a `Site_Icons` instance into a single constructor array argument:
@@ -95,6 +92,8 @@ $icons = new Site_Icons([
 ]);
 ```
 
+### 4. AttributesAlignToSetAlignmentRector
+
 Transforms the `align` attribute assignment to the `set_alignment()` method:
 
 ```php
@@ -105,7 +104,7 @@ $this->attributes['align'] = 'full';
 $this->set_alignment('full');
 ```
 
-### 4. AttributesIdToSetAnchorRector
+### 5. AttributesIdToSetAnchorRector
 
 Transforms the `id` attribute assignment to the `set_anchor()` method:
 
@@ -117,7 +116,7 @@ $this->attributes['id'] = 'formulier';
 $this->set_anchor('formulier');
 ```
 
-### 5. AttributesArrayToSetAttributeMethodRector
+### 6. AttributesArrayToSetAttributeMethodRector
 
 Fallback transformation for attribute assignments into `set_attribute()` when no more-specific rule applies:
 
@@ -129,7 +128,7 @@ $this->attributes['foo'] = 'bar';
 $this->set_attribute('foo', 'bar');
 ```
 
-### 6. FieldsArrayToGetFieldMethodRector
+### 7. FieldsArrayToGetFieldMethodRector
 
 Transforms field array access to the `get_field()` method:
 
@@ -141,7 +140,7 @@ $value = $this->fields['image_field'];
 $value = $this->get_field('image_field');
 ```
 
-### 7. AcfInitToIncludeFieldsRector
+### 8. AcfInitToIncludeFieldsRector
 
 In files prefixed with `field-` or `fields-` (e.g. `field-hero.php`, `fields-hero.php`), replaces the `acf/init` hook with `acf/include_fields`. This ensures ACF field groups are registered at the correct point in the WordPress lifecycle.
 
@@ -155,7 +154,7 @@ add_action('acf/include_fields', 'my_acf_add_local_field_groups');
 
 > **Note:** This rule only applies to files whose filename starts with `field-` or `fields-`. Files with other names are left untouched.
 
-### 8. IsPreviewPropertyToMethodRector
+### 9. IsPreviewPropertyToMethodRector
 
 Transforms `is_preview` property access to method call:
 
@@ -171,7 +170,7 @@ if ($this->is_preview()) {
 }
 ```
 
-### 9. BlockDisabledPropertyToMethodRector
+### 10. BlockDisabledPropertyToMethodRector
 
 Transforms `block_disabled` property assignment to the `set_disabled()` method:
 
@@ -183,7 +182,7 @@ $this->block_disabled = true;
 $this->set_disabled();
 ```
 
-### 10. InnerBlocksStringToMethodRector
+### 11. InnerBlocksStringToMethodRector
 
 Transforms InnerBlocks HTML string concatenation to the `create_inner_blocks()` method:
 
@@ -199,23 +198,23 @@ Transforms InnerBlocks HTML string concatenation to the `create_inner_blocks()` 
 
 In addition to custom rules, this package includes:
 
-- **PHP 8.3+ Features**: Modern PHP syntax and features
+- **PHP sets up to 8.3** (`withPhpSets(php83: true)`): Modern PHP syntax and features
 - **Dead Code Removal**: Removes unused code and variables
 - **Code Quality**: Improves overall code quality
 - **Coding Style**: Enforces consistent coding standards
 - **Type Declarations**: Adds type hints where possible
 - **Privatization**: Makes properties and methods private when possible
 - **Naming**: Improves variable and method naming
+- **InstanceOf**: Simplifies and removes redundant `instanceof` checks
 - **Early Return**: Promotes early return patterns
-- **Strict Booleans**: Enforces strict boolean comparisons
 
 ### WordPress Compatibility
 
 Some rules are intentionally skipped to maintain compatibility with WordPress:
 
-- `StaticClosureRector` - WordPress often uses dynamic closures
-- `StaticArrowFunctionRector` - WordPress often uses dynamic arrow functions
 - `ReadOnlyPropertyRector` - May conflict with WordPress patterns
+- `RemoveUselessParamTagRector` - Keeps `@param` docblock tags
+- `RemoveUselessReturnTagRector` - Keeps `@return` docblock tags
 
 ## Contributing
 
