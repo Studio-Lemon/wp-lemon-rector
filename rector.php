@@ -11,23 +11,31 @@ use Rector\TypeDeclaration\Rector\ClassMethod\AddVoidReturnTypeWhereNoReturnRect
 
 $path = __DIR__;
 
-// Detect if we're running tests on the package itself or being used in a project
-$isTestMode = file_exists($path . '/tests/blocks/');
-$isInstalledPackage = file_exists(dirname(dirname(dirname($path))) . '/web/app/themes/');
+$projectRoot = dirname($path, 3);
+$themesDir = $projectRoot . '/web/app/themes';
 
-if ($isTestMode && !$isInstalledPackage) {
+if (is_dir($themesDir)) {
+   $paths = [$themesDir];
+   $skipPaths = [
+      $themesDir . '/wp-lemon/*',
+      $themesDir . '/*/vendor/*',
+      $themesDir . '/*/node_modules/*',
+      $themesDir . '/*/resources/*',
+   ];
+} elseif (is_file($projectRoot . '/style.css')) {
+   $paths = [$projectRoot];
+   $skipPaths = [
+      $projectRoot . '/vendor/*',
+      $projectRoot . '/node_modules/*',
+      $projectRoot . '/resources/*',
+   ];
+} elseif (is_dir($path . '/tests/blocks')) {
    // Running tests on the package itself
    $paths = [$path . '/tests/'];
    $skipPaths = [];
 } else {
-   // Being used in a project - move up three directories to get to project root
-   $projectRoot = dirname(dirname(dirname($path)));
-   $paths = [$projectRoot . '/web/app/themes/'];
-   $skipPaths = [
-      $projectRoot . '/web/app/themes/wp-lemon/*',
-      $projectRoot . '/web/app/themes/*/vendor/*',
-      $projectRoot . '/web/app/themes/*/resources/*',
-   ];
+   $paths = [$projectRoot];
+   $skipPaths = [$projectRoot . '/vendor/*', $projectRoot . '/node_modules/*'];
 }
 
 return RectorConfig::configure()
@@ -42,9 +50,6 @@ return RectorConfig::configure()
       codingStyle: true,
       typeDeclarations: true,
       privatization: true,
-      naming: true,
-      instanceOf: true,
-      earlyReturn: true,
    )
    ->withSkip([
       // Skip rules that might be too aggressive for WordPress projects
