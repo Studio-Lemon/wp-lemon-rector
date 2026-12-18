@@ -22,6 +22,8 @@ vendor/bin/wp-lemon-rector --dry-run
 vendor/bin/wp-lemon-rector
 ```
 
+When installed at the Bedrock root, the default configuration scans child themes in `web/app/themes`. When installed in a child theme, it scans that theme. The parent theme, dependency directories, and theme resources are excluded.
+
 ### Custom Configuration (Optional)
 
 If you need to customize paths, add additional rules, or change settings, create a `rector.php` file in your project root:
@@ -204,9 +206,6 @@ In addition to custom rules, this package includes:
 - **Coding Style**: Enforces consistent coding standards
 - **Type Declarations**: Adds type hints where possible
 - **Privatization**: Makes properties and methods private when possible
-- **Naming**: Improves variable and method naming
-- **InstanceOf**: Simplifies and removes redundant `instanceof` checks
-- **Early Return**: Promotes early return patterns
 
 ### WordPress Compatibility
 

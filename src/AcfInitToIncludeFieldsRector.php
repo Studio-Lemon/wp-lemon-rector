@@ -7,12 +7,17 @@ namespace WP_Lemon\Package\Rector;
 use PhpParser\Node;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Scalar\String_;
+use Rector\Application\Provider\CurrentFileProvider;
 use Rector\Rector\AbstractRector;
 use Symplify\RuleDocGenerator\ValueObject\CodeSample\CodeSample;
 use Symplify\RuleDocGenerator\ValueObject\RuleDefinition;
 
 final class AcfInitToIncludeFieldsRector extends AbstractRector
 {
+   public function __construct(private readonly CurrentFileProvider $fileProvider)
+   {
+   }
+
    public function getRuleDefinition(): RuleDefinition
    {
       return new RuleDefinition(
@@ -41,7 +46,12 @@ CODE_SAMPLE
    public function refactor(Node $node): ?Node
    {
       // Only process files prefixed with "field-" or "fields-"
-      $basename = basename($this->file->getFilePath());
+      $file = $this->fileProvider->getFile();
+      if ($file === null) {
+         return null;
+      }
+
+      $basename = basename($file->getFilePath());
       if (!str_starts_with($basename, 'field-') && !str_starts_with($basename, 'fields-')) {
          return null;
       }

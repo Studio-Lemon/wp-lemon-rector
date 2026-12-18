@@ -38,6 +38,7 @@
     "rector:dry-run": "rector process --dry-run",
     "rector:clear-cache": "rector clear-cache",
     "test": "rector process tests/blocks --dry-run",
+    "test:integration": "bash tests/integration.sh",
     "test:fix": "rector process tests/blocks"
   }
 }
